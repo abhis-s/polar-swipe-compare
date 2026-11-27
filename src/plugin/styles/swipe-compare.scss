@@ -1,0 +1,27 @@
+@use './tokens' as md;
+@use './panel';
+@use './controls';
+@use './slider';
+@use './overlay';
+
+.psc-visually-hidden:where(:not(:focus-within, :active)) {
+	position: absolute !important;
+	clip-path: inset(50%) !important;
+	overflow: hidden !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: -1px !important;
+	padding: 0 !important;
+	border: 0 !important;
+	white-space: nowrap !important;
+}
+
+.psc-panel,
+.psc-overlay {
+	@include md.system-tokens;
+}
+
+[data-kern-theme='dark'] .psc-panel,
+[data-kern-theme='dark'] .psc-overlay {
+	@include md.color-scheme-tokens(dark);
+}

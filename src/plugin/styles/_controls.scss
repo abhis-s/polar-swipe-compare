@@ -1,0 +1,212 @@
+@use './tokens' as md;
+
+.psc-segmented {
+	position: relative;
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 3px;
+	padding: 3px;
+	background: var(--md-sys-color-surface-container-highest);
+	border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 45%, transparent);
+	border-radius: var(--md-sys-shape-corner-full);
+
+	&__indicator {
+		position: absolute;
+		top: 3px;
+		bottom: 3px;
+		left: 3px;
+		width: calc(50% - 4.5px);
+		border-radius: var(--md-sys-shape-corner-full);
+		background: var(--md-sys-color-primary-container);
+		box-shadow: var(--md-sys-elevation-level-1);
+		pointer-events: none;
+
+		@include md.spatial-transition(
+			transform var(--md-sys-motion-duration-medium-1) var(--md-sys-motion-easing-expressive-fast-spatial)
+		);
+
+		&--vertical {
+			transform: translateX(calc(100% + 3px));
+		}
+	}
+
+	&__btn {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 6px;
+		min-block-size: 32px;
+		padding: 4px 10px;
+		border: none;
+		border-radius: var(--md-sys-shape-corner-full);
+		background: transparent;
+		color: var(--md-sys-color-on-surface-variant);
+		font-size: var(--md-sys-typescale-label-medium-size);
+		font-weight: var(--md-sys-typescale-label-medium-weight);
+		font-family: inherit;
+		cursor: pointer;
+		transition: color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-standard);
+
+		&:hover {
+			color: var(--md-sys-color-on-surface);
+		}
+
+		&[aria-pressed='true'] {
+			color: var(--md-sys-color-on-primary-container);
+		}
+	}
+}
+
+.psc-layers {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.psc-layer-slot {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	padding: 8px 42px 8px 12px;
+	border-radius: var(--md-sys-shape-corner-large);
+	border: 1px solid color-mix(in oklab, var(--md-sys-color-outline-variant) 50%, transparent);
+	background: var(--md-sys-color-surface-container-high);
+	transition:
+		background-color var(--md-sys-motion-duration-short-2) var(--md-sys-motion-easing-standard),
+		border-color var(--md-sys-motion-duration-short-2) var(--md-sys-motion-easing-standard);
+
+	&:hover {
+		background: md.state-tint(
+			var(--md-sys-color-surface-container-high),
+			var(--md-sys-color-on-surface),
+			var(--md-sys-state-hover-opacity)
+		);
+	}
+
+	&:focus-within {
+		border-color: var(--md-sys-color-primary);
+		background: var(--md-sys-color-surface-container-lowest);
+	}
+
+	&__label {
+		font-size: var(--md-sys-typescale-label-small-size);
+		font-weight: var(--md-sys-typescale-label-small-weight);
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: var(--md-sys-color-primary);
+	}
+}
+
+.psc-select {
+	appearance: none;
+	-webkit-appearance: none;
+	width: 100%;
+	padding: 2px 20px 2px 0;
+	border: none;
+	background: transparent;
+	color: var(--md-sys-color-on-surface);
+	font-size: var(--md-sys-typescale-body-medium-size);
+	font-weight: 550;
+	font-family: inherit;
+	cursor: pointer;
+	text-overflow: ellipsis;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='18' viewBox='0 -960 960 960' width='18' fill='%236d707f'%3E%3Cpath d='M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E");
+	background-repeat: no-repeat;
+	background-position: right 0 center;
+
+	&:focus {
+		outline: none;
+	}
+}
+
+.psc-swap-btn {
+	position: absolute;
+	top: 50%;
+	right: 8px;
+	transform: translateY(-50%);
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border-radius: var(--md-sys-shape-corner-medium);
+	border: 2px solid var(--md-sys-color-surface-container-low);
+	background: var(--md-sys-color-tertiary-container);
+	color: var(--md-sys-color-on-tertiary-container);
+	box-shadow: var(--md-sys-elevation-level-1);
+	cursor: pointer;
+	transition:
+		background-color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-expressive-default-effects),
+		color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-expressive-default-effects);
+
+	@include md.spatial-transition(
+		border-radius var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-standard),
+		transform var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-expressive-fast-spatial),
+		background-color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-expressive-default-effects)
+	);
+
+	&:hover {
+		border-radius: 16px;
+		background: var(--md-sys-color-primary);
+		color: var(--md-sys-color-on-primary);
+	}
+
+	&:active {
+		border-radius: var(--md-sys-shape-corner-small);
+		transform: translateY(-50%) scale(0.92);
+	}
+
+	&__icon {
+		@include md.spatial-transition(
+			transform var(--md-sys-motion-duration-medium-1) var(--md-sys-motion-easing-expressive-fast-spatial)
+		);
+
+		&--vertical {
+			transform: rotate(90deg);
+		}
+	}
+}
+
+.psc-center-btn {
+	min-block-size: 26px;
+	padding: 2px 11px;
+	border-radius: 13px;
+	border: none;
+	background: var(--md-sys-color-secondary-container);
+	color: var(--md-sys-color-on-secondary-container);
+	font-size: var(--md-sys-typescale-label-small-size);
+	font-weight: 650;
+	font-family: inherit;
+	cursor: pointer;
+	transition:
+		background-color var(--md-sys-motion-duration-short-2) var(--md-sys-motion-easing-expressive-default-effects),
+		opacity var(--md-sys-motion-duration-short-2) var(--md-sys-motion-easing-standard);
+
+	@include md.spatial-transition(
+		border-radius var(--md-sys-motion-duration-short-2) var(--md-sys-motion-easing-standard),
+		background-color var(--md-sys-motion-duration-short-2) var(--md-sys-motion-easing-expressive-default-effects),
+		opacity var(--md-sys-motion-duration-short-2) var(--md-sys-motion-easing-standard)
+	);
+
+	&:hover:not(:disabled) {
+		background: md.state-tint(
+			var(--md-sys-color-secondary-container),
+			var(--md-sys-color-on-secondary-container),
+			var(--md-sys-state-hover-opacity)
+		);
+	}
+
+	&:active:not(:disabled) {
+		border-radius: var(--md-sys-shape-corner-small);
+	}
+
+	&:disabled {
+		opacity: var(--md-sys-state-disabled-opacity);
+		cursor: default;
+	}
+}

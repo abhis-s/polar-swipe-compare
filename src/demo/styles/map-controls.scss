@@ -1,0 +1,82 @@
+@use '../../plugin/styles/tokens' as md;
+
+.polar-plugin-zoom-ui,
+.psc-map-btn {
+	@include md.system-tokens;
+}
+
+[data-kern-theme='dark'] .polar-plugin-zoom-ui,
+[data-kern-theme='dark'] .psc-map-btn {
+	@include md.color-scheme-tokens(dark);
+}
+
+.polar-plugin-zoom-ui button.polar-icon-button.kern-btn,
+.psc-map-btn {
+	@include md.frosted-surface(94%, 14px);
+
+	pointer-events: auto;
+	width: 40px;
+	height: 40px;
+	min-width: 40px;
+	min-height: 40px;
+	padding: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: var(--md-sys-shape-corner-large);
+	outline: none;
+	box-shadow: var(--md-sys-elevation-level-2);
+	color: var(--md-sys-color-on-surface);
+	cursor: pointer;
+	transition:
+		background-color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-expressive-default-effects),
+		border-color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-expressive-default-effects),
+		color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-standard);
+
+	@include md.spatial-transition(
+		border-radius var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-standard),
+		transform var(--md-sys-motion-duration-short-2) var(--md-sys-motion-easing-expressive-fast-spatial),
+		background-color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-expressive-default-effects)
+	);
+
+	.kern-icon {
+		background-color: var(--md-sys-color-on-surface);
+		transition: background-color var(--md-sys-motion-duration-short-3) var(--md-sys-motion-easing-standard);
+	}
+
+	&:focus:not(:focus-visible) {
+		@include md.frosted-surface(94%, 14px);
+		outline: none;
+	}
+
+	&:hover:not(:disabled) {
+		background: var(--md-sys-color-primary-container);
+		border: 1px solid var(--md-sys-color-primary);
+		border-radius: 20px;
+		outline: none;
+		color: var(--md-sys-color-on-primary-container);
+
+		.kern-icon {
+			background-color: var(--md-sys-color-on-primary-container);
+		}
+	}
+
+	&:active:not(:disabled) {
+		transform: scale(0.94);
+	}
+
+	&:focus-visible {
+		@include md.focus-ring;
+	}
+
+	&:disabled {
+		opacity: var(--md-sys-state-disabled-opacity);
+		cursor: default;
+	}
+}
+
+.psc-map-btn--active {
+	background: var(--md-sys-color-primary-container);
+	border-color: var(--md-sys-color-primary);
+	color: var(--md-sys-color-on-primary-container);
+}

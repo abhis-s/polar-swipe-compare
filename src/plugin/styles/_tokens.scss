@@ -1,0 +1,163 @@
+@use 'sass:map';
+
+// Material Design 3 Expressive — System Token Maps
+// Seed palette: Expressive Cobalt / Indigo with crisp tonal contrast (WCAG AA+)
+
+$color-light: (
+	'primary': #2c53d6,
+	'on-primary': #ffffff,
+	'primary-container': #dce2ff,
+	'on-primary-container': #00164e,
+	'secondary': #545e78,
+	'on-secondary': #ffffff,
+	'secondary-container': #d8e2ff,
+	'on-secondary-container': #111b32,
+	'tertiary': #754e7c,
+	'on-tertiary': #ffffff,
+	'tertiary-container': #fbd7ff,
+	'on-tertiary-container': #2c0b34,
+	'surface': #faf8ff,
+	'surface-container-lowest': #ffffff,
+	'surface-container-low': #f3f3fb,
+	'surface-container': #ededf6,
+	'surface-container-high': #e6e7f1,
+	'surface-container-highest': #e0e1ec,
+	'on-surface': #191b23,
+	'on-surface-variant': #444754,
+	'outline': #6d707f,
+	'outline-variant': #c4c6d5,
+	'inverse-surface': #2e3038,
+	'inverse-on-surface': #f0f0f9,
+	'shadow': #000000,
+);
+
+$color-dark: (
+	'primary': #b6c4ff,
+	'on-primary': #00277e,
+	'primary-container': #1b44c6,
+	'on-primary-container': #e4e9ff,
+	'secondary': #bcc6e4,
+	'on-secondary': #263048,
+	'secondary-container': #3b4564,
+	'on-secondary-container': #dce4ff,
+	'tertiary': #e3b5ea,
+	'on-tertiary': #43204b,
+	'tertiary-container': #663d6e,
+	'on-tertiary-container': #fde0ff,
+	'surface': #0f1219,
+	'surface-container-lowest': #0a0c12,
+	'surface-container-low': #141720,
+	'surface-container': #1d212e,
+	'surface-container-high': #2b3142,
+	'surface-container-highest': #353c50,
+	'on-surface': #ebecf5,
+	'on-surface-variant': #c4c8d8,
+	'outline': #8e93a8,
+	'outline-variant': #4c5268,
+	'inverse-surface': #e3e2ec,
+	'inverse-on-surface': #2e3038,
+	'shadow': #000000,
+);
+
+$shape: (
+	'corner-none': 0px,
+	'corner-extra-small': 4px,
+	'corner-small': 8px,
+	'corner-medium': 12px,
+	'corner-large': 16px,
+	'corner-large-increased': 20px,
+	'corner-extra-large': 26px,
+	'corner-full': 9999px,
+);
+
+// M3 Expressive spring-inspired spatial & effects motion curves
+$motion: (
+	'easing-expressive-fast-spatial': cubic-bezier(0.42, 1.67, 0.21, 0.9),
+	'easing-expressive-default-spatial': cubic-bezier(0.38, 1.21, 0.22, 1),
+	'easing-expressive-default-effects': cubic-bezier(0.34, 0.8, 0.34, 1),
+	'easing-standard': cubic-bezier(0.2, 0, 0, 1),
+	'duration-short-2': 120ms,
+	'duration-short-3': 160ms,
+	'duration-medium-1': 240ms,
+	'duration-medium-2': 300ms,
+);
+
+$state: (
+	'hover-opacity': 8%,
+	'focus-opacity': 12%,
+	'pressed-opacity': 14%,
+	'disabled-opacity': 0.38,
+);
+
+$elevation: (
+	'level-1': '0 1px 2px rgba(0, 0, 0, 0.16), 0 1px 3px 1px rgba(0, 0, 0, 0.1)',
+	'level-2': '0 2px 6px 2px rgba(0, 0, 0, 0.14), 0 1px 2px rgba(0, 0, 0, 0.2)',
+	'level-3': '0 8px 24px 2px rgba(17, 19, 26, 0.18), 0 2px 6px rgba(17, 19, 26, 0.12)',
+);
+
+// Responsive breakpoints derived from UI geometry:
+// - $bp-compact-width: panel (280px) + top/bottom badge (~185px) + top-right buttons (56px) + margins = 560px
+// - $bp-compact-height: expanded panel (323px) + bottom badge (44px) + clearance = 440px
+$bp-compact-width: 560px;
+$bp-compact-height: 440px;
+
+$typescale: (
+	'font-family': 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+	'title-small-size': 0.875rem,
+	'title-small-weight': 650,
+	'label-large-size': 0.8125rem,
+	'label-large-weight': 600,
+	'label-medium-size': 0.75rem,
+	'label-medium-weight': 600,
+	'label-small-size': 0.6875rem,
+	'label-small-weight': 700,
+	'body-medium-size': 0.8125rem,
+);
+
+@mixin emit-tokens($prefix, $map) {
+	@each $key, $value in $map {
+		--#{$prefix}-#{$key}: #{$value};
+	}
+}
+
+@mixin color-scheme-tokens($theme: light) {
+	@if $theme == dark {
+		color-scheme: dark;
+		@include emit-tokens('md-sys-color', $color-dark);
+	} @else {
+		color-scheme: light;
+		@include emit-tokens('md-sys-color', $color-light);
+	}
+}
+
+@mixin system-tokens {
+	@include color-scheme-tokens(light);
+	@include emit-tokens('md-sys-shape', $shape);
+	@include emit-tokens('md-sys-motion', $motion);
+	@include emit-tokens('md-sys-state', $state);
+	@include emit-tokens('md-sys-elevation', $elevation);
+	@include emit-tokens('md-sys-typescale', $typescale);
+}
+
+// Helper for M3 state-layer mixing using oklab (per modern-web-guidance color guide)
+@function state-tint($base, $layer-color, $percent) {
+	@return color-mix(in oklab, #{$base}, #{$layer-color} #{$percent});
+}
+
+@mixin spatial-transition($transitions...) {
+	@media (prefers-reduced-motion: no-preference) {
+		transition: $transitions;
+	}
+}
+
+@mixin focus-ring {
+	outline: 3px solid var(--md-sys-color-primary);
+	outline-offset: 2px;
+}
+
+@mixin frosted-surface($opacity: 94%, $blur: 14px) {
+	background: color-mix(in oklab, var(--md-sys-color-surface-container-low) #{$opacity}, transparent);
+	backdrop-filter: blur(#{$blur}) saturate(1.25);
+	-webkit-backdrop-filter: blur(#{$blur}) saturate(1.25);
+	border: 1px solid var(--md-sys-color-outline-variant);
+}
